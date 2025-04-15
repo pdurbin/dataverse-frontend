@@ -65,7 +65,7 @@ export class FeaturedItemsFormHelper {
     formFeaturedItems: FeaturedItemsFormData['featuredItems']
   ): CollectionFeaturedItemsDTO {
     const itemsMapped: CollectionFeaturedItemsDTO = formFeaturedItems.map((item, index) => {
-      const { content, image, itemId } = item
+      let { content, image, itemId } = item
 
       const itemDTO: CollectionFeaturedItemDTO = {
         content,
@@ -75,6 +75,13 @@ export class FeaturedItemsFormHelper {
 
       const isNewItem = itemId === undefined
       const imageIsFile = image instanceof File
+      if (image && image instanceof File && image.name.includes(' ')) {
+        console.log('filename has narrow no-break space:', image.name)
+        const updatedName = image.name.replaceAll(' ', ' ')
+        console.log('replacing with normal space:', updatedName)
+        image = new File([image], updatedName, { type: image.type })
+      }
+
       const imageRemainsOriginal = typeof image === 'string' && image !== ''
 
       // Add itemId of existing item
