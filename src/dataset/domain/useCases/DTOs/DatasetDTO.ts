@@ -2,6 +2,7 @@ import { DatasetLicense } from '../../models/Dataset'
 
 export interface DatasetDTO {
   licence: DatasetLicense
+  datasetType?: string
   metadataBlocks: DatasetMetadataBlockValuesDTO[]
 }
 

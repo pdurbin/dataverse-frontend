@@ -76,6 +76,9 @@ export const MetadataForm = ({
         setValue('citation.datasetContact.0.datasetContactAffiliation', user.affiliation)
         setValue('citation.author.0.authorAffiliation', user.affiliation)
       }
+      // if (true) {
+      //   setValue('datasetType', 'review')
+      // }
     }
   }, [setValue, user, mode])
 
@@ -181,6 +184,32 @@ export const MetadataForm = ({
               {t('datasetMetadataForm.status.success')}
             </Alert>
           )}
+
+            <div>
+              num blocks: {metadataBlocksInfo.length}
+            </div>
+            <div>
+              {/* Show query params */}
+              <div>
+              Query params: {window.location.search}
+              {new URLSearchParams(window.location.search).get('datasetType') && (
+                <div>Dataset Type: {new URLSearchParams(window.location.search).get('datasetType')}</div>
+              )}
+              </div>
+            </div>
+            <Accordion defaultActiveKey="0" ref={accordionRef}>
+              {metadataBlocksInfo.map((metadataBlock, index) => (
+                <Accordion.Item
+                  eventKey={index.toString()}
+                  id={`metadata-block-item-${metadataBlock.name}`}
+                  key={metadataBlock.id}>
+                  <div>{metadataBlock.displayName}</div>
+                  {/* <Accordion.Body>
+                    <MetadataBlockFormFields metadataBlock={metadataBlock} />
+                  </Accordion.Body> */}
+                </Accordion.Item>
+              ))}
+            </Accordion>
 
           {metadataBlocksInfo.length > 0 && (
             <Accordion defaultActiveKey="0" ref={accordionRef}>

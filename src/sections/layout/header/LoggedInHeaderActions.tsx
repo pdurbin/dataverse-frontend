@@ -38,6 +38,7 @@ export const LoggedInHeaderActions = ({
 
   const canUserAddCollectionToRoot = Boolean(collectionUserPermissions?.canAddCollection)
   const canUserAddDatasetToRoot = Boolean(collectionUserPermissions?.canAddDataset)
+  const reviewCreationEnabled = true
 
   return (
     <>
@@ -51,6 +52,16 @@ export const LoggedInHeaderActions = ({
         <Navbar.Dropdown.Item as={Link} to={createDatasetRoute} disabled={!canUserAddDatasetToRoot}>
           {t('navigation.newDataset')}
         </Navbar.Dropdown.Item>
+      {/* {reviewCreationEnabled && (
+        <Navbar.Dropdown.Item as={Link} to={createDatasetRoute} disabled={!canUserAddDatasetToRoot}>
+          {t('navigation.newReview')}
+        </Navbar.Dropdown.Item>
+      )} */}
+      {reviewCreationEnabled && (
+        <Navbar.Dropdown.Item as={Link} to={`${createDatasetRoute}?datasetType=review`} disabled={!canUserAddDatasetToRoot}>
+          {t('navigation.newReview')}
+        </Navbar.Dropdown.Item>
+      )}
       </Navbar.Dropdown>
       <Navbar.Dropdown title={user.displayName} id="dropdown-user">
         <Navbar.Dropdown.Item

@@ -6,6 +6,7 @@ export function createDataset(
   dataset: DatasetDTO,
   collectionId: string
 ): Promise<{ persistentId: string }> {
+  console.log('createDataset called with dataset: ', dataset)
   return datasetRepository.create(dataset, collectionId).catch((error: Error) => {
     throw new Error(error.message)
   })

@@ -302,8 +302,12 @@ export class DatasetJSDataverseRepository implements DatasetRepository {
   }
 
   create(dataset: DatasetDTO, collectionId: string): Promise<{ persistentId: string }> {
+    console.log('DatasetJSDataverseRepository create called with dataset: ', dataset)
+    const json = DatasetDTOMapper.toJSDatasetDTO(dataset);
+    console.log('JSON: ', json)
     return createDataset
-      .execute(DatasetDTOMapper.toJSDatasetDTO(dataset), collectionId)
+      // .execute(DatasetDTOMapper.toJSDatasetDTO(dataset), collectionId)
+      .execute(json, collectionId)
       .then((jsDatasetIdentifiers: JSDatasetIdentifiers) => ({
         persistentId: jsDatasetIdentifiers.persistentId
       }))

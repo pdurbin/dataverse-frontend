@@ -59,9 +59,18 @@ export function useSubmitDataset(
       formDataBackToOriginalKeys,
       mode
     )
+    console.log('Formatted form values: ', formattedFormValues)
+    const reviewFormattedFormValues = {
+      ...formattedFormValues,
+      foo: 'bar',
+      datasetType: 'review'
+      // datasetType: 'junk'
+    }
+    console.log('Review formatted form values: ', reviewFormattedFormValues)
 
     if (mode === 'create') {
-      createDataset(datasetRepository, formattedFormValues, collectionId)
+      // createDataset(datasetRepository, formattedFormValues, collectionId)
+      createDataset(datasetRepository, reviewFormattedFormValues, collectionId)
         .then(({ persistentId }) => {
           setSubmitError(null)
           setSubmissionStatus(SubmissionStatus.SubmitComplete)
