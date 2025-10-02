@@ -40,7 +40,7 @@ export const LoggedInHeaderActions = ({
   const canUserAddDatasetToRoot = Boolean(collectionUserPermissions?.canAddDataset)
   // Enable/disable review. See also LoggedInHeaderActions.tsx
   // TODO: make dynamic based on getDatasetAvailableDatasetTypes
-  const reviewCreationEnabled = false
+  const reviewCreationEnabled = true
 
   return (
     <>
