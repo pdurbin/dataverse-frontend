@@ -1,5 +1,6 @@
 import { ZipDownloadLimit } from '@/settings/domain/models/ZipDownloadLimit'
 import { DataverseVersion } from '../models/DataverseVersion'
+import { FunQuote } from '../models/FunQuote'
 import { TermsOfUse } from '../models/TermsOfUse'
 import { Setting } from '@/settings/domain/models/Setting'
 import { DatasetMetadataExportFormats } from '../models/DatasetMetadataExportFormats'
@@ -14,4 +15,5 @@ export interface DataverseInfoRepository {
   getAvailableDatasetMetadataExportFormats: () => Promise<DatasetMetadataExportFormats>
   getDatasetPublishPopupCustomText: () => Promise<Setting<string>>
   getPublishDatasetDisclaimerText: () => Promise<Setting<string>>
+  getFunQuote: () => Promise<FunQuote>
 }

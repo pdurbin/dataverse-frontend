@@ -1,12 +1,17 @@
 import { DatasetMetadataExportFormats } from '@/info/domain/models/DatasetMetadataExportFormats'
 import { DataverseInfoMockRepository } from './DataverseInfoMockRepository'
 import { DataverseVersion } from '@/info/domain/models/DataverseVersion'
+import { FunQuote } from '@/info/domain/models/FunQuote'
 import { TermsOfUse } from '@/info/domain/models/TermsOfUse'
 import { Setting } from '@/settings/domain/models/Setting'
 import { ZipDownloadLimit } from '@/settings/domain/models/ZipDownloadLimit'
 
 export class DataverseInfoMockLoadingRepository implements DataverseInfoMockRepository {
   getVersion(): Promise<DataverseVersion> {
+    return new Promise(() => {})
+  }
+
+  getFunQuote(): Promise<FunQuote> {
     return new Promise(() => {})
   }
 

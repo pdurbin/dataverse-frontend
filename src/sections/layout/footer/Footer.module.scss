@@ -48,6 +48,23 @@
   vertical-align: bottom;
 }
 
+.fun-quote {
+  margin: 0.5rem 0 0;
+  font-size: $dv-font-size-sm;
+  text-align: center;
+
+  blockquote {
+    display: inline;
+    margin: 0;
+    font-style: italic;
+  }
+
+  figcaption {
+    display: inline;
+    margin-left: 0.4em;
+  }
+}
+
 .separator {
   margin: 0 0.3em;
 }

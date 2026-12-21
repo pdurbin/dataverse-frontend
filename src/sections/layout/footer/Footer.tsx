@@ -4,6 +4,7 @@ import { requireAppConfig } from '@/config'
 import { spaVersion } from '@/version/spaVersion'
 import { DataverseInfoRepository } from '../../../info/domain/repositories/DataverseInfoRepository'
 import { useDataverseVersion } from './useDataverseVersion'
+import { useFunQuote } from './useFunQuote'
 import dataverseProjectLogo from '@/assets/dataverse-project-logo.svg'
 import styles from './Footer.module.scss'
 
@@ -14,6 +15,7 @@ interface FooterProps {
 export function Footer({ dataverseInfoRepository }: FooterProps) {
   const { t } = useTranslation('footer')
   const { dataverseVersion } = useDataverseVersion(dataverseInfoRepository)
+  const { funQuote } = useFunQuote(dataverseInfoRepository)
   const currentYear = new Date().getFullYear().toString()
   const appConfig = requireAppConfig()
   const copyrightHolder = appConfig.footer?.copyrightHolder ?? 'Dataverse Project'
@@ -65,6 +67,16 @@ export function Footer({ dataverseInfoRepository }: FooterProps) {
             </div>
           </Col>
         </Row>
+        {funQuote && (
+          <Row>
+            <Col>
+              <figure className={styles['fun-quote']}>
+                <blockquote>&ldquo;{funQuote.quote}&rdquo;</blockquote>
+                <figcaption>&mdash; {funQuote.author}</figcaption>
+              </figure>
+            </Col>
+          </Row>
+        )}
       </Container>
     </footer>
   )

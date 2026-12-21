@@ -1,17 +1,27 @@
 import { FileSizeUnit } from '@/files/domain/models/FileMetadata'
 import { DatasetMetadataExportFormats } from '@/info/domain/models/DatasetMetadataExportFormats'
 import { DataverseVersion } from '@/info/domain/models/DataverseVersion'
+import { FunQuote } from '@/info/domain/models/FunQuote'
 import { TermsOfUse } from '@/info/domain/models/TermsOfUse'
 import { DataverseInfoRepository } from '@/info/domain/repositories/DataverseInfoRepository'
 import { Setting } from '@/settings/domain/models/Setting'
 import { ZipDownloadLimit } from '@/settings/domain/models/ZipDownloadLimit'
 import { DatasetMetadataExportFormatsMother } from '@tests/component/info/domain/models/DatasetMetadataExportFormatsMother'
 import { DataverseVersionMother } from '@tests/component/info/domain/models/DataverseVersionMother'
+import { FunQuoteMother } from '@tests/component/info/domain/models/FunQuoteMother'
 import { TermsOfUseMother } from '@tests/component/info/domain/models/TermsOfUseMother'
 import { SettingMother } from '@tests/component/settings/domain/models/SettingMother'
 import { FakerHelper } from '@tests/component/shared/FakerHelper'
 
 export class DataverseInfoMockRepository implements DataverseInfoRepository {
+  getFunQuote(): Promise<FunQuote> {
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        resolve(FunQuoteMother.create())
+      }, 1_000)
+    })
+  }
+
   getVersion(): Promise<DataverseVersion> {
     return new Promise((resolve) => {
       setTimeout(() => {

@@ -1,5 +1,6 @@
 import { DatasetMetadataExportFormats } from '@/info/domain/models/DatasetMetadataExportFormats'
 import { DataverseVersion } from '@/info/domain/models/DataverseVersion'
+import { FunQuote } from '@/info/domain/models/FunQuote'
 import { TermsOfUse } from '@/info/domain/models/TermsOfUse'
 import { DataverseInfoRepository } from '@/info/domain/repositories/DataverseInfoRepository'
 import { Setting, SettingName } from '@/settings/domain/models/Setting'
@@ -13,6 +14,14 @@ export class DataverseInfoMockEmptyRepository implements DataverseInfoRepository
     return new Promise((resolve) => {
       setTimeout(() => {
         resolve({} as DataverseVersion)
+      }, this.delayMs)
+    })
+  }
+
+  getFunQuote(): Promise<FunQuote> {
+    return new Promise((_resolve, reject) => {
+      setTimeout(() => {
+        reject(new Error('No quote'))
       }, this.delayMs)
     })
   }

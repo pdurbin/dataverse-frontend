@@ -6,6 +6,7 @@ import {
   getAvailableDatasetMetadataExportFormats,
   getPublishDatasetDisclaimerText,
   getDatasetPublishPopupCustomText,
+  getFunQuote,
   ReadError
 } from '@iqss/dataverse-client-javascript'
 import { DataverseInfoRepository } from '@/info/domain/repositories/DataverseInfoRepository'
@@ -16,6 +17,7 @@ import { ZipDownloadLimit } from '@/settings/domain/models/ZipDownloadLimit'
 import { FileSizeUnit } from '@/files/domain/models/FileMetadata'
 import { Setting, SettingName } from '@/settings/domain/models/Setting'
 import { DatasetMetadataExportFormats } from '@/info/domain/models/DatasetMetadataExportFormats'
+import { FunQuote } from '@/info/domain/models/FunQuote'
 
 interface JSDataverseDataverseVersion {
   number: string
@@ -40,6 +42,10 @@ export class DataverseInfoJSDataverseRepository implements DataverseInfoReposito
       .catch((error: ReadError) => {
         throw new Error(error.message)
       })
+  }
+
+  getFunQuote(): Promise<FunQuote> {
+    return getFunQuote.execute()
   }
 
   getTermsOfUse(): Promise<TermsOfUse> {

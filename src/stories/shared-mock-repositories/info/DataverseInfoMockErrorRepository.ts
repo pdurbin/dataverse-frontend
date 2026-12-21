@@ -1,4 +1,5 @@
 import { DataverseVersion } from '@/info/domain/models/DataverseVersion'
+import { FunQuote } from '@/info/domain/models/FunQuote'
 import { TermsOfUse } from '@/info/domain/models/TermsOfUse'
 import { FakerHelper } from '@tests/component/shared/FakerHelper'
 import { DataverseInfoMockRepository } from './DataverseInfoMockRepository'
@@ -8,6 +9,14 @@ import { DatasetMetadataExportFormats } from '@/info/domain/models/DatasetMetada
 
 export class DataverseInfoMockErrorRepository implements DataverseInfoMockRepository {
   getVersion(): Promise<DataverseVersion> {
+    return new Promise((_resolve, reject) => {
+      setTimeout(() => {
+        reject()
+      }, FakerHelper.loadingTimout())
+    })
+  }
+
+  getFunQuote(): Promise<FunQuote> {
     return new Promise((_resolve, reject) => {
       setTimeout(() => {
         reject()

@@ -4,6 +4,7 @@ import { DataverseVersion } from '../../../../../src/info/domain/models/Datavers
 import { DataverseInfoRepository } from '../../../../../src/info/domain/repositories/DataverseInfoRepository'
 import { Footer } from '../../../../../src/sections/layout/footer/Footer'
 import { DataverseVersionMother } from '@tests/component/info/domain/models/DataverseVersionMother'
+import { FunQuoteMother } from '@tests/component/info/domain/models/FunQuoteMother'
 
 export class FooterMother {
   static withDataverseVersion(
@@ -12,6 +13,7 @@ export class FooterMother {
   ): ReactElement {
     const dataverseInfoRepository: DataverseInfoRepository = {} as DataverseInfoRepository
     dataverseInfoRepository.getVersion = sandbox.stub().resolves(dataverseVersion)
+    dataverseInfoRepository.getFunQuote = sandbox.stub().resolves(FunQuoteMother.create())
 
     return <Footer dataverseInfoRepository={dataverseInfoRepository} />
   }

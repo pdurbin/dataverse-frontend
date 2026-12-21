@@ -6,6 +6,8 @@ import { applyTestAppConfig } from '../../../../support/bootstrapAppConfig'
 import type { AppConfig } from '@/config'
 import { DataverseInfoMockRepository } from '@/stories/shared-mock-repositories/info/DataverseInfoMockRepository'
 import { spaVersion } from '@/version/spaVersion'
+import { DataverseInfoRepository } from '@/info/domain/repositories/DataverseInfoRepository'
+import { FunQuoteMother } from '../../../info/domain/models/FunQuoteMother'
 
 describe('Footer component', () => {
   const sandbox: SinonSandbox = createSandbox()
@@ -38,6 +40,39 @@ describe('Footer component', () => {
 
     /* eslint-disable-next-line @typescript-eslint/unbound-method */
     cy.wrap(dataverseInfoRepository.getVersion).should('have.been.called')
+  })
+
+  it('should show the fun quote and its author at the bottom', () => {
+    const funQuote = FunQuoteMother.create()
+    cy.customMount(FooterMother.withDataverseVersion(sandbox, testVersion))
+
+    cy.findByText(`\u201C${funQuote.quote}\u201D`).should('exist')
+    cy.findByText(`\u2014 ${funQuote.author}`).should('exist')
+    cy.get('footer figure').should('be.visible')
+  })
+
+  it('should show no quote when the backend has none', () => {
+    const dataverseInfoRepository: DataverseInfoRepository = {} as DataverseInfoRepository
+    dataverseInfoRepository.getVersion = sandbox.stub().resolves(testVersion)
+    dataverseInfoRepository.getFunQuote = sandbox.stub().rejects(new Error('Not found'))
+
+    cy.customMount(<Footer dataverseInfoRepository={dataverseInfoRepository} />)
+
+    cy.findByText(testVersion).should('exist')
+    cy.get('footer figure').should('not.exist')
+  })
+
+  it('should still render when getting the quote throws synchronously', () => {
+    const dataverseInfoRepository: DataverseInfoRepository = {} as DataverseInfoRepository
+    dataverseInfoRepository.getVersion = sandbox.stub().resolves(testVersion)
+    dataverseInfoRepository.getFunQuote = sandbox
+      .stub()
+      .throws(new TypeError("Cannot read properties of undefined (reading 'execute')"))
+
+    cy.customMount(<Footer dataverseInfoRepository={dataverseInfoRepository} />)
+
+    cy.findByText(testVersion).should('exist')
+    cy.get('footer figure').should('not.exist')
   })
 
   it('should fall back to Dataverse Project when copyright holder is not configured', () => {
