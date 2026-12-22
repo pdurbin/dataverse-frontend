@@ -214,7 +214,7 @@ You can then try logging in:
 
 Note that because the app only works with S3 and because the default file store for the backend services is the file system, you much change the file storage to S3 for a collection or dataset to upload files.
 
-The "dataverse repo" option is especially good if you want to work on code in both repos at once.
+The "dataverse repo" option is especially good if you want to work on code in both repos at once. To carry a change through the backend, [dataverse-client-javascript](https://github.com/IQSS/dataverse-client-javascript) and this app, including how to try an unreleased version of the client here, see [Full-Stack Development](https://guides.dataverse.org/en/latest/developers/full-stack.html) in the Dataverse Developer Guide.
 
 #### dataverse-frontend repo (this repo)
 
